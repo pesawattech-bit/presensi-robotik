@@ -3,64 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Absensi Robotika</title>
+    <title>Absensi Santri - Futuristic Islamic</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        .tab-btn.active {
-            border-bottom-width: 4px;
-            border-color: #2563eb;
-            color: #1d4ed8;
-            font-weight: 700;
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b; /* Sangat Hitam */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(251, 191, 36, 0.03), transparent 25%);
+            color: #e2e8f0;
         }
+        h1, h2, h3, .futuristic-text {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(16, 185, 129, 0.05);
+        }
+        .tab-btn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            color: #34d399; /* Emerald 400 */
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #34d399;
+            box-shadow: 0 -2px 10px rgba(52, 211, 153, 0.8);
+        }
+        /* Custom Scrollbar untuk Tabel */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #18181b; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
     </style>
 </head>
-<body class="bg-slate-100 min-h-screen">
+<body class="min-h-screen pb-12">
 
-    <nav class="bg-white shadow-sm mb-6">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center text-xl font-bold text-slate-800">
-                    🤖 Lab Robotika
+    <nav class="glass-panel sticky top-0 z-50 mb-8 border-b-emerald-500/30">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2 text-2xl font-bold text-emerald-400 futuristic-text tracking-wider">
+                    <span class="text-amber-400">🕌</span> 
+                    <span>NEXUS<span class="text-slate-100">SANTRI</span></span>
                 </div>
-                <div class="flex space-x-4">
-                    <button onclick="switchTab('absensi')" id="tab-absensi" class="tab-btn active px-3 py-4 text-slate-600 hover:text-blue-600 focus:outline-none transition-colors">
-                        Absensi Santri
+                <div class="flex space-x-6 futuristic-text text-lg">
+                    <button onclick="switchTab('absensi')" id="tab-absensi" class="tab-btn active py-4 text-slate-400 hover:text-emerald-300 focus:outline-none">
+                        TERMINAL ABSENSI
                     </button>
-                    <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-3 py-4 text-slate-600 hover:text-blue-600 focus:outline-none transition-colors">
-                        Dashboard Admin
+                    <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn py-4 text-slate-400 hover:text-emerald-300 focus:outline-none">
+                        PUSAT KENDALI (ADMIN)
                     </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <div class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="max-w-5xl mx-auto px-4">
         
+        <div class="text-center mb-8 animate-pulse">
+            <p class="arabic-text text-3xl text-amber-400/80 mb-2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+            <p class="text-xs text-emerald-500/60 uppercase tracking-widest futuristic-text">Sistem Kehadiran Robotika Terpadu</p>
+        </div>
+
         <div id="view-absensi" class="block">
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-md mx-auto">
-                <h2 class="text-2xl font-bold text-center mb-6 text-slate-800">Form Kehadiran</h2>
+            <div class="glass-panel p-8 rounded-2xl max-w-md mx-auto relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl"></div>
                 
-                <div class="space-y-5">
+                <h2 class="text-2xl font-bold text-center mb-6 text-white futuristic-text tracking-wide">
+                    VERIFIKASI <span class="text-emerald-400">KEHADIRAN</span>
+                </h2>
+                
+                <div class="space-y-5 relative z-10">
                     <div>
-                        <label class="block text-sm font-medium text-slate-600 mb-1">Pilih Sesi Kelas</label>
-                        <select id="user-session" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50"></select>
+                        <label class="block text-xs font-semibold text-emerald-500/80 mb-1 uppercase tracking-wider">Sesi Kelas Aktif</label>
+                        <select id="user-session" class="w-full p-3 bg-zinc-900 border border-zinc-700 rounded-xl text-emerald-100 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"></select>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-600 mb-1">Nomor Registrasi</label>
+                        <label class="block text-xs font-semibold text-emerald-500/80 mb-1 uppercase tracking-wider">Nomor Identitas (NID)</label>
                         <div class="flex gap-2">
-                            <input type="text" id="user-regNum" placeholder="Contoh: 101" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                            <button onclick="checkStudent()" class="bg-slate-800 text-white px-4 rounded-lg hover:bg-slate-700 transition">Cek</button>
+                            <input type="text" id="user-regNum" placeholder="Masukkan Nomor..." class="w-full p-3 bg-zinc-900 border border-zinc-700 rounded-xl text-white placeholder-zinc-600 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                            <button onclick="checkStudent()" class="bg-emerald-600/20 border border-emerald-500/50 text-emerald-400 px-5 rounded-xl hover:bg-emerald-600 hover:text-white transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">CEK</button>
                         </div>
                     </div>
 
-                    <div id="student-info" class="hidden p-4 bg-blue-50 border border-blue-100 rounded-lg">
-                        <p class="text-sm text-slate-600">Nama: <span id="display-name" class="font-bold text-slate-800"></span></p>
-                        <p class="text-sm text-slate-600">Kelas: <span id="display-class" class="font-bold text-slate-800"></span></p>
+                    <div id="student-info" class="hidden p-4 bg-zinc-900/80 border border-amber-500/30 rounded-xl shadow-[0_0_15px_rgba(251,191,36,0.1)]">
+                        <p class="text-sm text-zinc-400 mb-1">Status: <span class="text-emerald-400 text-xs border border-emerald-500/50 px-2 py-0.5 rounded-full bg-emerald-500/10">Santri Terdaftar</span></p>
+                        <p class="text-sm text-zinc-400">Nama : <span id="display-name" class="font-bold text-amber-400"></span></p>
+                        <p class="text-sm text-zinc-400">Kelas : <span id="display-class" class="font-bold text-white"></span></p>
                     </div>
 
-                    <button onclick="submitAttendance()" id="btn-submit" disabled class="w-full bg-blue-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white p-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
-                        KONFIRMASI KEHADIRAN
+                    <button onclick="submitAttendance()" id="btn-submit" disabled class="w-full mt-4 bg-gradient-to-r from-emerald-600 to-teal-600 disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:border-zinc-700 disabled:shadow-none text-white p-3.5 rounded-xl font-bold hover:from-emerald-500 hover:to-teal-500 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] border border-emerald-400/50 uppercase tracking-widest futuristic-text text-lg">
+                        KONFIRMASI HADIR
                     </button>
                 </div>
             </div>
@@ -69,47 +118,76 @@
         <div id="view-admin" class="hidden space-y-6">
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-bold mb-4 text-slate-800 border-b pb-2">➕ Buat Sesi Baru</h3>
-                    <div class="space-y-3">
-                        <input type="text" id="admin-sessionName" placeholder="Nama Sesi (Cth: Pemrograman ESP32)" class="w-full p-2 border rounded">
-                        <input type="date" id="admin-sessionDate" class="w-full p-2 border rounded">
-                        <div class="flex gap-2">
-                            <input type="time" id="admin-startTime" class="w-full p-2 border rounded" title="Waktu Mulai">
-                            <input type="time" id="admin-endTime" class="w-full p-2 border rounded" title="Waktu Selesai">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-4 text-emerald-400 futuristic-text border-b border-zinc-700 pb-2 flex items-center gap-2">
+                        <span class="text-amber-400">⚡</span> INISIASI SESI BARU
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs text-zinc-400 mb-1 block">Nama Sesi / Materi</label>
+                            <input type="text" id="admin-sessionName" placeholder="Cth: Pemrograman ESP32" class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
                         </div>
-                        <button onclick="addSession()" class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-700">Simpan Sesi</button>
+                        <div>
+                            <label class="text-xs text-zinc-400 mb-1 block">Tanggal Pelaksanaan</label>
+                            <input type="date" id="admin-sessionDate" class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-1/2">
+                                <label class="text-xs text-zinc-400 mb-1 block">Waktu Mulai</label>
+                                <input type="time" id="admin-startTime" class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                            </div>
+                            <div class="w-1/2">
+                                <label class="text-xs text-zinc-400 mb-1 block">Waktu Selesai</label>
+                                <input type="time" id="admin-endTime" class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                            </div>
+                        </div>
+                        <button onclick="addSession()" class="w-full bg-zinc-800 border border-emerald-500/50 text-emerald-400 p-3 rounded-lg hover:bg-emerald-600 hover:text-white transition-all futuristic-text tracking-wide shadow-[0_0_10px_rgba(16,185,129,0.1)]">AKTIFKAN SESI</button>
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h3 class="text-lg font-bold mb-4 text-slate-800 border-b pb-2">👤 Tambah Data Santri</h3>
-                    <div class="space-y-3">
-                        <input type="text" id="admin-regNum" placeholder="Nomor Registrasi" class="w-full p-2 border rounded">
-                        <input type="text" id="admin-studentName" placeholder="Nama Lengkap" class="w-full p-2 border rounded">
-                        <input type="text" id="admin-studentClass" placeholder="Kelas (Cth: X-MIPA 1)" class="w-full p-2 border rounded">
-                        <button onclick="addStudent()" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Simpan Data Santri</button>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-4 text-emerald-400 futuristic-text border-b border-zinc-700 pb-2 flex items-center gap-2">
+                        <span class="text-amber-400">👤</span> REGISTRASI SANTRI
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs text-zinc-400 mb-1 block">Nomor Induk / Registrasi</label>
+                            <input type="text" id="admin-regNum" placeholder="Masukkan ID..." class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-400 mb-1 block">Nama Lengkap</label>
+                            <input type="text" id="admin-studentName" placeholder="Nama Santri..." class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-400 mb-1 block">Kelompok / Kelas</label>
+                            <input type="text" id="admin-studentClass" placeholder="Cth: X-Robotika 1" class="w-full p-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white focus:border-emerald-500 outline-none">
+                        </div>
+                        <button onclick="addStudent()" class="w-full bg-zinc-800 border border-amber-500/50 text-amber-400 p-3 rounded-lg hover:bg-amber-500 hover:text-zinc-900 font-bold transition-all futuristic-text tracking-wide shadow-[0_0_10px_rgba(251,191,36,0.1)]">SIMPAN DATABASE</button>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                <div class="flex justify-between items-center mb-4 border-b pb-2">
-                    <h3 class="text-lg font-bold text-slate-800">📊 Rekap Kehadiran</h3>
-                    <button onclick="exportCSV()" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-semibold hover:bg-blue-200">Download CSV</button>
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-center mb-4 border-b border-zinc-700 pb-3">
+                    <h3 class="text-xl font-bold text-emerald-400 futuristic-text flex items-center gap-2">
+                        <span class="text-amber-400">📊</span> LOG KEHADIRAN
+                    </h3>
+                    <button onclick="exportCSV()" class="bg-zinc-800 border border-zinc-600 text-zinc-300 px-4 py-2 rounded-lg text-sm hover:bg-emerald-600 hover:text-white hover:border-emerald-500 transition-all flex items-center gap-2">
+                        <span>📥</span> UNDUH DATA (CSV)
+                    </button>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 text-slate-600">
+                        <thead class="bg-zinc-900/80 text-emerald-500/80 text-xs uppercase tracking-wider futuristic-text">
                             <tr>
-                                <th class="p-3 border-b">Tanggal & Sesi</th>
-                                <th class="p-3 border-b">No. Reg</th>
-                                <th class="p-3 border-b">Nama</th>
-                                <th class="p-3 border-b">Kelas</th>
-                                <th class="p-3 border-b">Waktu Hadir</th>
+                                <th class="p-4 border-b border-zinc-800 rounded-tl-lg">Waktu Sesi</th>
+                                <th class="p-4 border-b border-zinc-800">ID Santri</th>
+                                <th class="p-4 border-b border-zinc-800">Nama Santri</th>
+                                <th class="p-4 border-b border-zinc-800">Kelas</th>
+                                <th class="p-4 border-b border-zinc-800 rounded-tr-lg">Timestamp</th>
                             </tr>
                         </thead>
-                        <tbody id="attendance-table-body" class="divide-y divide-slate-100">
+                        <tbody id="attendance-table-body" class="divide-y divide-zinc-800/50">
                             </tbody>
                     </table>
                 </div>
@@ -119,7 +197,6 @@
     </div>
 
     <script>
-        // 1. Inisialisasi Database (LocalStorage)
         const initData = () => {
             if (!localStorage.getItem('rb_students')) {
                 const dummyStudents = [
@@ -133,14 +210,12 @@
         };
         initData();
 
-        // 2. Fungsi Mengambil Data
         const getStudents = () => JSON.parse(localStorage.getItem('rb_students'));
         const getSessions = () => JSON.parse(localStorage.getItem('rb_sessions'));
         const getAttendance = () => JSON.parse(localStorage.getItem('rb_attendance'));
 
         let selectedStudent = null;
 
-        // 3. Sistem Navigasi Tab
         function switchTab(tab) {
             document.getElementById('view-absensi').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
@@ -154,7 +229,6 @@
             if (tab === 'admin') renderTable();
         }
 
-        // 4. Fitur Dashboard Admin
         function addSession() {
             const title = document.getElementById('admin-sessionName').value;
             const date = document.getElementById('admin-sessionDate').value;
@@ -167,7 +241,7 @@
             sessions.push({ id: `ses_${Date.now()}`, title, date, start, end });
             localStorage.setItem('rb_sessions', JSON.stringify(sessions));
             
-            alert("Sesi berhasil ditambahkan!");
+            alert("Sesi berhasil diaktifkan!");
             document.querySelectorAll('#view-admin input[type="text"], input[type="date"], input[type="time"]').forEach(el => el.value = '');
             loadActiveSessions();
         }
@@ -180,12 +254,12 @@
             if (!regNum || !name || !className) return alert("Harap lengkapi data santri!");
 
             const students = getStudents();
-            if (students.find(s => s.regNum === regNum)) return alert("Nomor Registrasi sudah terdaftar!");
+            if (students.find(s => s.regNum === regNum)) return alert("Nomor Identitas sudah terdaftar!");
 
             students.push({ regNum, name, className });
             localStorage.setItem('rb_students', JSON.stringify(students));
             
-            alert("Data santri berhasil disimpan!");
+            alert("Data santri berhasil masuk database!");
             document.querySelectorAll('#view-admin input[type="text"]').forEach(el => el.value = '');
         }
 
@@ -196,15 +270,22 @@
             const tbody = document.getElementById('attendance-table-body');
             
             tbody.innerHTML = records.map(record => {
-                const student = students.find(s => s.regNum === record.regNum) || { name: "Unknown", className: "-" };
-                const session = sessions.find(s => s.id === record.sessionId) || { title: "Unknown", date: "-" };
+                const student = students.find(s => s.regNum === record.regNum) || { name: "Tidak Dikenal", className: "-" };
+                const session = sessions.find(s => s.id === record.sessionId) || { title: "Sesi Dihapus", date: "-" };
                 return `
-                    <tr class="hover:bg-slate-50">
-                        <td class="p-3">${session.date} | ${session.title}</td>
-                        <td class="p-3 font-mono">${record.regNum}</td>
-                        <td class="p-3 font-semibold">${student.name}</td>
-                        <td class="p-3">${student.className}</td>
-                        <td class="p-3">${record.timestamp}</td>
+                    <tr class="hover:bg-zinc-800/50 transition-colors">
+                        <td class="p-4 text-zinc-300">
+                            <span class="block text-amber-400 text-xs">${session.date}</span>
+                            ${session.title}
+                        </td>
+                        <td class="p-4 font-mono text-emerald-400">${record.regNum}</td>
+                        <td class="p-4 font-semibold text-white">${student.name}</td>
+                        <td class="p-4 text-zinc-400">${student.className}</td>
+                        <td class="p-4">
+                            <span class="bg-zinc-800 border border-zinc-700 px-3 py-1 rounded-full text-xs text-zinc-300 font-mono">
+                                ${record.timestamp}
+                            </span>
+                        </td>
                     </tr>
                 `;
             }).join('');
@@ -215,7 +296,7 @@
             const students = getStudents();
             const sessions = getSessions();
             
-            let csv = "Tanggal,Sesi,Nomor Registrasi,Nama,Kelas,Waktu Hadir\n";
+            let csv = "Tanggal,Sesi,Nomor Identitas,Nama Santri,Kelas,Waktu Hadir\n";
             records.forEach(r => {
                 const student = students.find(s => s.regNum === r.regNum) || { name: "-", className: "-" };
                 const session = sessions.find(s => s.id === r.sessionId) || { title: "-", date: "-" };
@@ -225,21 +306,20 @@
             const blob = new Blob([csv], { type: 'text/csv' });
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `Rekap_Absensi_${new Date().toISOString().split('T')[0]}.csv`;
+            a.href = url; a.download = `Log_Absensi_Santri_${new Date().toISOString().split('T')[0]}.csv`;
             a.click();
         }
 
-        // 5. Fitur Form Absensi
         function loadActiveSessions() {
             const sessions = getSessions();
             const select = document.getElementById('user-session');
             if (sessions.length === 0) {
-                select.innerHTML = `<option value="">-- Belum ada sesi dibuat --</option>`;
+                select.innerHTML = `<option value="" class="bg-zinc-900 text-zinc-500">-- Sistem Menunggu Inisiasi Sesi --</option>`;
                 return;
             }
             select.innerHTML = sessions.map(s => 
-                `<option value="${s.id}">${s.date} - ${s.title} (${s.start} s/d ${s.end})</option>`
-            ).reverse().join(''); // Reverse agar sesi terbaru di atas
+                `<option value="${s.id}" class="bg-zinc-900 text-emerald-400">[ ${s.date} ] ${s.title} (${s.start} - ${s.end})</option>`
+            ).reverse().join('');
         }
 
         function checkStudent() {
@@ -258,23 +338,21 @@
             } else {
                 infoBox.classList.add('hidden');
                 btnSubmit.disabled = true;
-                alert("Data santri tidak ditemukan. Pastikan Nomor Registrasi benar.");
+                alert("Akses Ditolak: Data santri tidak ditemukan di database.");
             }
         }
 
         function submitAttendance() {
             const sessionId = document.getElementById('user-session').value;
-            if (!sessionId) return alert("Silakan pilih sesi kelas terlebih dahulu!");
+            if (!sessionId) return alert("Sistem Peringatan: Pilih sesi aktif terlebih dahulu.");
 
             const records = getAttendance();
             
-            // Validasi Double Absen
             const hasAttended = records.find(r => r.sessionId === sessionId && r.regNum === selectedStudent.regNum);
             if (hasAttended) {
-                return alert(`Maaf, ${selectedStudent.name} sudah melakukan absensi pada sesi ini.`);
+                return alert(`Log Terdeteksi: ${selectedStudent.name} sudah tercatat pada sesi ini.`);
             }
 
-            // Simpan Data
             records.push({
                 sessionId,
                 regNum: selectedStudent.regNum,
@@ -282,16 +360,14 @@
             });
             localStorage.setItem('rb_attendance', JSON.stringify(records));
 
-            alert(`✅ Kehadiran berhasil dicatat untuk ${selectedStudent.name}!`);
+            alert(`✅ Alhamdulillah, kehadiran ${selectedStudent.name} berhasil diverifikasi!`);
             
-            // Reset Form
             document.getElementById('user-regNum').value = '';
             document.getElementById('student-info').classList.add('hidden');
             document.getElementById('btn-submit').disabled = true;
             selectedStudent = null;
         }
 
-        // Jalankan saat halaman pertama kali dimuat
         loadActiveSessions();
     </script>
 </body>
