@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Robotika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-btn.active {
+            border-bottom-width: 4px;
+            border-color: #2563eb;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <nav class="bg-white shadow-sm mb-6">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center text-xl font-bold text-slate-800">
+                    🤖 Lab Robotika
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="switchTab('absensi')" id="tab-absensi" class="tab-btn active px-3 py-4 text-slate-600 hover:text-blue-600 focus:outline-none transition-colors">
+                        Absensi Santri
+                    </button>
+                    <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-3 py-4 text-slate-600 hover:text-blue-600 focus:outline-none transition-colors">
+                        Dashboard Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pb-12">
+        
+        <div id="view-absensi" class="block">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-md mx-auto">
+                <h2 class="text-2xl font-bold text-center mb-6 text-slate-800">Form Kehadiran</h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Pilih Sesi Kelas</label>
+                        <select id="user-session" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Nomor Registrasi</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="user-regNum" placeholder="Contoh: 101" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                            <button onclick="checkStudent()" class="bg-slate-800 text-white px-4 rounded-lg hover:bg-slate-700 transition">Cek</button>
+                        </div>
+                    </div>
+
+                    <div id="student-info" class="hidden p-4 bg-blue-50 border border-blue-100 rounded-lg">
+                        <p class="text-sm text-slate-600">Nama: <span id="display-name" class="font-bold text-slate-800"></span></p>
+                        <p class="text-sm text-slate-600">Kelas: <span id="display-class" class="font-bold text-slate-800"></span></p>
+                    </div>
+
+                    <button onclick="submitAttendance()" id="btn-submit" disabled class="w-full bg-blue-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white p-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                        KONFIRMASI KEHADIRAN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-admin" class="hidden space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold mb-4 text-slate-800 border-b pb-2">➕ Buat Sesi Baru</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="admin-sessionName" placeholder="Nama Sesi (Cth: Pemrograman ESP32)" class="w-full p-2 border rounded">
+                        <input type="date" id="admin-sessionDate" class="w-full p-2 border rounded">
+                        <div class="flex gap-2">
+                            <input type="time" id="admin-startTime" class="w-full p-2 border rounded" title="Waktu Mulai">
+                            <input type="time" id="admin-endTime" class="w-full p-2 border rounded" title="Waktu Selesai">
+                        </div>
+                        <button onclick="addSession()" class="w-full bg-slate-800 text-white p-2 rounded hover:bg-slate-700">Simpan Sesi</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold mb-4 text-slate-800 border-b pb-2">👤 Tambah Data Santri</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="admin-regNum" placeholder="Nomor Registrasi" class="w-full p-2 border rounded">
+                        <input type="text" id="admin-studentName" placeholder="Nama Lengkap" class="w-full p-2 border rounded">
+                        <input type="text" id="admin-studentClass" placeholder="Kelas (Cth: X-MIPA 1)" class="w-full p-2 border rounded">
+                        <button onclick="addStudent()" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Simpan Data Santri</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold text-slate-800">📊 Rekap Kehadiran</h3>
+                    <button onclick="exportCSV()" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-semibold hover:bg-blue-200">Download CSV</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 text-slate-600">
+                            <tr>
+                                <th class="p-3 border-b">Tanggal & Sesi</th>
+                                <th class="p-3 border-b">No. Reg</th>
+                                <th class="p-3 border-b">Nama</th>
+                                <th class="p-3 border-b">Kelas</th>
+                                <th class="p-3 border-b">Waktu Hadir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body" class="divide-y divide-slate-100">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. Inisialisasi Database (LocalStorage)
+        const initData = () => {
+            if (!localStorage.getItem('rb_students')) {
+                const dummyStudents = [
+                    { regNum: "101", name: "Ahmad Dahlan", className: "X-MIPA 1" },
+                    { regNum: "102", name: "Nisa Salsabila", className: "XI-MIPA 2" }
+                ];
+                localStorage.setItem('rb_students', JSON.stringify(dummyStudents));
+            }
+            if (!localStorage.getItem('rb_sessions')) localStorage.setItem('rb_sessions', '[]');
+            if (!localStorage.getItem('rb_attendance')) localStorage.setItem('rb_attendance', '[]');
+        };
+        initData();
+
+        // 2. Fungsi Mengambil Data
+        const getStudents = () => JSON.parse(localStorage.getItem('rb_students'));
+        const getSessions = () => JSON.parse(localStorage.getItem('rb_sessions'));
+        const getAttendance = () => JSON.parse(localStorage.getItem('rb_attendance'));
+
+        let selectedStudent = null;
+
+        // 3. Sistem Navigasi Tab
+        function switchTab(tab) {
+            document.getElementById('view-absensi').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+            document.getElementById('tab-absensi').classList.remove('active');
+            document.getElementById('tab-admin').classList.remove('active');
+
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'absensi') loadActiveSessions();
+            if (tab === 'admin') renderTable();
+        }
+
+        // 4. Fitur Dashboard Admin
+        function addSession() {
+            const title = document.getElementById('admin-sessionName').value;
+            const date = document.getElementById('admin-sessionDate').value;
+            const start = document.getElementById('admin-startTime').value;
+            const end = document.getElementById('admin-endTime').value;
+
+            if (!title || !date || !start || !end) return alert("Harap lengkapi semua data sesi!");
+
+            const sessions = getSessions();
+            sessions.push({ id: `ses_${Date.now()}`, title, date, start, end });
+            localStorage.setItem('rb_sessions', JSON.stringify(sessions));
+            
+            alert("Sesi berhasil ditambahkan!");
+            document.querySelectorAll('#view-admin input[type="text"], input[type="date"], input[type="time"]').forEach(el => el.value = '');
+            loadActiveSessions();
+        }
+
+        function addStudent() {
+            const regNum = document.getElementById('admin-regNum').value;
+            const name = document.getElementById('admin-studentName').value;
+            const className = document.getElementById('admin-studentClass').value;
+
+            if (!regNum || !name || !className) return alert("Harap lengkapi data santri!");
+
+            const students = getStudents();
+            if (students.find(s => s.regNum === regNum)) return alert("Nomor Registrasi sudah terdaftar!");
+
+            students.push({ regNum, name, className });
+            localStorage.setItem('rb_students', JSON.stringify(students));
+            
+            alert("Data santri berhasil disimpan!");
+            document.querySelectorAll('#view-admin input[type="text"]').forEach(el => el.value = '');
+        }
+
+        function renderTable() {
+            const records = getAttendance();
+            const students = getStudents();
+            const sessions = getSessions();
+            const tbody = document.getElementById('attendance-table-body');
+            
+            tbody.innerHTML = records.map(record => {
+                const student = students.find(s => s.regNum === record.regNum) || { name: "Unknown", className: "-" };
+                const session = sessions.find(s => s.id === record.sessionId) || { title: "Unknown", date: "-" };
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3">${session.date} | ${session.title}</td>
+                        <td class="p-3 font-mono">${record.regNum}</td>
+                        <td class="p-3 font-semibold">${student.name}</td>
+                        <td class="p-3">${student.className}</td>
+                        <td class="p-3">${record.timestamp}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function exportCSV() {
+            const records = getAttendance();
+            const students = getStudents();
+            const sessions = getSessions();
+            
+            let csv = "Tanggal,Sesi,Nomor Registrasi,Nama,Kelas,Waktu Hadir\n";
+            records.forEach(r => {
+                const student = students.find(s => s.regNum === r.regNum) || { name: "-", className: "-" };
+                const session = sessions.find(s => s.id === r.sessionId) || { title: "-", date: "-" };
+                csv += `${session.date},${session.title},${r.regNum},${student.name},${student.className},${r.timestamp}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `Rekap_Absensi_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // 5. Fitur Form Absensi
+        function loadActiveSessions() {
+            const sessions = getSessions();
+            const select = document.getElementById('user-session');
+            if (sessions.length === 0) {
+                select.innerHTML = `<option value="">-- Belum ada sesi dibuat --</option>`;
+                return;
+            }
+            select.innerHTML = sessions.map(s => 
+                `<option value="${s.id}">${s.date} - ${s.title} (${s.start} s/d ${s.end})</option>`
+            ).reverse().join(''); // Reverse agar sesi terbaru di atas
+        }
+
+        function checkStudent() {
+            const regNum = document.getElementById('user-regNum').value;
+            const students = getStudents();
+            selectedStudent = students.find(s => s.regNum === regNum);
+
+            const infoBox = document.getElementById('student-info');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (selectedStudent) {
+                document.getElementById('display-name').innerText = selectedStudent.name;
+                document.getElementById('display-class').innerText = selectedStudent.className;
+                infoBox.classList.remove('hidden');
+                btnSubmit.disabled = false;
+            } else {
+                infoBox.classList.add('hidden');
+                btnSubmit.disabled = true;
+                alert("Data santri tidak ditemukan. Pastikan Nomor Registrasi benar.");
+            }
+        }
+
+        function submitAttendance() {
+            const sessionId = document.getElementById('user-session').value;
+            if (!sessionId) return alert("Silakan pilih sesi kelas terlebih dahulu!");
+
+            const records = getAttendance();
+            
+            // Validasi Double Absen
+            const hasAttended = records.find(r => r.sessionId === sessionId && r.regNum === selectedStudent.regNum);
+            if (hasAttended) {
+                return alert(`Maaf, ${selectedStudent.name} sudah melakukan absensi pada sesi ini.`);
+            }
+
+            // Simpan Data
+            records.push({
+                sessionId,
+                regNum: selectedStudent.regNum,
+                timestamp: new Date().toLocaleTimeString('id-ID')
+            });
+            localStorage.setItem('rb_attendance', JSON.stringify(records));
+
+            alert(`✅ Kehadiran berhasil dicatat untuk ${selectedStudent.name}!`);
+            
+            // Reset Form
+            document.getElementById('user-regNum').value = '';
+            document.getElementById('student-info').classList.add('hidden');
+            document.getElementById('btn-submit').disabled = true;
+            selectedStudent = null;
+        }
+
+        // Jalankan saat halaman pertama kali dimuat
+        loadActiveSessions();
+    </script>
+</body>
+</html>
